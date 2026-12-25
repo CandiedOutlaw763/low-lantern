@@ -262,8 +262,12 @@
   // ---------- Boot ----------
   showSound();
   const saved = load('lantern-run', null);
-  if (saved?.game?.room && !saved.game.over) {
+  const running = saved?.game?.room && !saved.game.over;
+  const wantsDaily = location.hash === '#daily' && !(running && saved.game.seed.startsWith(`day-${today()}-`));
+  if (running) {
     ({ game, undo, message } = saved);
     render();
-  } else start('random');
+    // Don't throw away a run in progress without asking.
+    if (wantsDaily) game.seen.length > 4 ? $('btn-new').click() : start('daily');
+  } else start(wantsDaily ? 'daily' : 'random');
 }

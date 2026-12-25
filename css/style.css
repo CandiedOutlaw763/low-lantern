@@ -20,6 +20,7 @@ body::before { /* the lantern's pool of light, which closes in as health falls *
 h1, h2, h3, p, dl { margin: 0; }
 h1, h2, h3, .num, button { font-family: var(--display); }
 h1 { font-weight: 900; font-size: 34px; line-height: 1; }
+h1 a { color: inherit; text-decoration: none; }
 
 button {
   min-height: 44px; padding: 6px 18px; border: 0; border-radius: 6px; cursor: pointer;
@@ -121,16 +122,6 @@ dialog .check + h3 { margin-top: 18px; }
 @keyframes rise { from { transform: translate(-50%, 24px) scale(.6); } }
 @keyframes hurt { 20% { transform: translateX(-9px); } 50% { transform: translateX(7px); } 80% { transform: translateX(-4px); } }
 @keyframes open { from { transform: translateY(14px); opacity: 0; } }
-
-#guide { background: var(--paper); color: var(--ink); padding: 48px max(20px, calc(50vw - 360px)) 64px; font-size: 18px; }
-#guide h2 { font-weight: 900; font-size: 36px; line-height: 1.05; margin: 40px 0 10px; }
-#guide h2:first-child { margin-top: 0; }
-#guide h3 { font-weight: 900; font-size: 23px; line-height: 1.15; margin: 20px 0 2px; }
-#guide ol, #guide ul { margin: 0; padding-left: 24px; }
-#guide li { margin-bottom: 8px; }
-#guide table { width: 100%; border-collapse: collapse; }
-#guide th, #guide td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 2px solid var(--ink); vertical-align: top; }
-#guide a { display: inline-block; margin-top: 24px; padding: 10px 0; color: #a81f12; font-weight: 800; }
 
 @media (max-width: 700px), (orientation: portrait) and (max-width: 900px) {
   :root { --w: min(43vw, 250px, calc((100dvh - 330px) / 3.1)); }

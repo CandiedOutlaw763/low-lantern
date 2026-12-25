@@ -10,7 +10,7 @@ It plays by the rules of [Scoundrel](http://www.stfj.net/art/2011/Scoundrel.pdf)
 
 ## What's in it
 
-- 44 hand-coded SVG card drawings
+- 44 original SVG card drawings
 - A solver that looks for a winning line before a deck is dealt, so new decks can be beaten
 - A daily deck, replays of the same deck, undo, saved runs and stats
 - Keyboard and touch controls
@@ -19,7 +19,7 @@ It plays by the rules of [Scoundrel](http://www.stfj.net/art/2011/Scoundrel.pdf)
 
 ## Run it
 
-Open `index.html` in a browser. To run the tests:
+Open `play/index.html` in a browser to play. To see the whole site, serve the folder with any static server, such as `python -m http.server`. To run the tests:
 
 ```
 npm test
@@ -29,6 +29,8 @@ npm test
 
 | File | What it does |
 |---|---|
+| `index.html`, `js/home.js` | Homepage and guide |
+| `play/index.html` | The game page |
 | `js/rules.js` | Game rules as plain functions over JSON state, with no DOM |
 | `js/solver.js` | Beam search that looks for a winning line through a deck |
 | `js/art.js` | Card names and drawings |
