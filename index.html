@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scoundrel Card Game Online, Free | Low Lantern</title>
+<meta name="description" content="Play a free online version of the Scoundrel card game. Low Lantern is a solo dungeon crawl with 44 cards, a daily deck and no sign-up, plus rules and strategy.">
+<link rel="canonical" href="https://lowlantern.vercel.app/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#190a09">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Low Lantern">
+<meta property="og:title" content="Low Lantern: a Scoundrel card game you can play online">
+<meta property="og:description" content="Play a free online version of the Scoundrel card game. Low Lantern is a solo dungeon crawl with 44 cards, a daily deck and no sign-up, plus rules and strategy.">
+<meta property="og:url" content="https://lowlantern.vercel.app/">
+<meta property="og:image" content="https://lowlantern.vercel.app/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Four Low Lantern cards: a skull, a ghoul, a battle axe and a red flask">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["VideoGame", "WebApplication"], "@id": "https://lowlantern.vercel.app/#game", "name": "Low Lantern", "url": "https://lowlantern.vercel.app/", "description": "Play a free online version of the Scoundrel card game. Low Lantern is a solo dungeon crawl with 44 cards, a daily deck and no sign-up, plus rules and strategy.", "image": "https://lowlantern.vercel.app/share.png", "genre": ["Card game", "Solitaire", "Dungeon crawl"], "gamePlatform": "Web browser", "applicationCategory": "GameApplication", "operatingSystem": "Any", "playMode": "SinglePlayer", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Scoundrel?", "acceptedAnswer": {"@type": "Answer", "text": "Scoundrel is a solo dungeon-crawling card game designed by Zach Gage and Kurt Bieg in 2011. You play it with an ordinary deck of cards, where the suits stand for monsters, weapons and healing."}}, {"@type": "Question", "name": "Can I play Scoundrel online for free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Low Lantern plays by Scoundrel's rules in your browser. It is free, with no sign-up, no ads and nothing to install, and it works on phones and computers."}}, {"@type": "Question", "name": "Why are there 44 cards in the deck?", "acceptedAnswer": {"@type": "Answer", "text": "Start with 52 cards and take out the red jacks, queens, kings and aces. That removes 8 cards and leaves 26 monsters, 9 weapons and 9 healing cards."}}, {"@type": "Question", "name": "Can every game of Scoundrel be won?", "acceptedAnswer": {"@type": "Answer", "text": "Not from a random shuffle. Low Lantern checks each new deck with a solver before dealing it, so there is a way through every deck you get. Finding it is the hard part."}}, {"@type": "Question", "name": "How does scoring work?", "acceptedAnswer": {"@type": "Answer", "text": "If you clear the dungeon, your score is the health you have left. Finish at full health on a healing card and you add its value too. If you die, your score is minus the total value of the monsters still in the dungeon."}}, {"@type": "Question", "name": "Can I play Scoundrel with real cards?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Remove the jokers, the red face cards and the red aces, shuffle the other 44 cards, and track your 20 health on paper or with a die."}}, {"@type": "Question", "name": "Is Low Lantern the official Scoundrel?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is an independent game with its own name, art and sound that uses the same rules. It is not connected with Zach Gage or Kurt Bieg."}}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Londrina+Solid:wght@400;900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="game">
+<header>
+  <h1>Low Lantern</h1>
+  <p id="depth"></p>
+  <nav>
+    <button id="btn-new" class="quiet">New run</button>
+    <button id="btn-seen" class="quiet">Cards</button>
+    <button id="btn-rules" class="quiet">Rules</button>
+    <button id="btn-sound" class="quiet" aria-pressed="true">Sound on</button>
+  </nav>
+</header>
+
+<main>
+  <p id="log" role="status"></p>
+  <section id="room" aria-label="The room"></section>
+  <div id="moves">
+    <button id="btn-flee">Slip past this room</button>
+    <button id="btn-undo">Undo</button>
+  </div>
+</main>
+
+<footer>
+  <section id="blade" aria-label="Your weapon"></section>
+  <section id="health" aria-label="Your lantern">
+    <p><strong id="hp"></strong> <span>health</span></p>
+    <div id="flames" aria-hidden="true"></div>
+  </section>
+</footer>
+</div>
+
+<article id="guide">
+  <h2>Play the Scoundrel card game online</h2>
+  <p>Low Lantern is a free browser game that plays by the rules of Scoundrel, the solo dungeon crawl for a standard deck of cards. You have 20 health and 44 cards between you and the way out. A run takes about five to ten minutes.</p>
+
+  <h2>How to play Scoundrel</h2>
+  <ol>
+    <li><strong>Look at the room.</strong> Four cards are dealt face up. You will play three of them, in any order, and the fourth stays for the next room.</li>
+    <li><strong>Fight the black cards.</strong> Clubs and spades are monsters worth 2 to 14. Bare-handed, you lose that much health. With a weapon, you lose only the difference.</li>
+    <li><strong>Arm yourself with diamonds.</strong> A weapon is worth 2 to 10. After its first kill, it only works on monsters weaker than the last one it killed.</li>
+    <li><strong>Heal with hearts.</strong> A heart restores its value, up to 20 health. Only the first one you use in a room counts.</li>
+    <li><strong>Avoid a bad room.</strong> Before playing a card, you can send all four to the bottom of the deck. You can't avoid two rooms in a row.</li>
+  </ol>
+
+  <h2>What each suit does</h2>
+  <table>
+    <thead><tr><th>Suit</th><th>Role</th><th>Values</th><th>Cards</th></tr></thead>
+    <tbody>
+      <tr><td>Clubs and spades</td><td>Monsters</td><td>2 to 14, ace high</td><td>26</td></tr>
+      <tr><td>Diamonds</td><td>Weapons</td><td>2 to 10</td><td>9</td></tr>
+      <tr><td>Hearts</td><td>Healing</td><td>2 to 10</td><td>9</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Scoundrel strategy tips</h2>
+  <ul>
+    <li><strong>Kill from the top down.</strong> Use a fresh weapon on the biggest monster you can afford, then work down. A 13, a 10 and a 6 can all fall to one blade, but only in that order.</li>
+    <li><strong>Punch the small ones.</strong> Taking 2 or 3 damage by hand is often better than ruining a strong weapon on a weak monster.</li>
+    <li><strong>Choose what you leave behind.</strong> The fourth card starts the next room. Leave a weapon or a heart you can't use yet.</li>
+    <li><strong>Don't waste hearts.</strong> Two hearts in one room means one does nothing, so try to carry the second forward.</li>
+    <li><strong>Remember what you avoided.</strong> Those cards come back at the very end, when you have the least to fight them with.</li>
+  </ul>
+
+  <h2>Common questions</h2>
+  <h3>What is Scoundrel?</h3>
+  <p>Scoundrel is a solo dungeon-crawling card game designed by Zach Gage and Kurt Bieg in 2011. You play it with an ordinary deck of cards, where the suits stand for monsters, weapons and healing.</p>
+  <h3>Can I play Scoundrel online for free?</h3>
+  <p>Yes. Low Lantern plays by Scoundrel's rules in your browser. It is free, with no sign-up, no ads and nothing to install, and it works on phones and computers.</p>
+  <h3>Why are there 44 cards in the deck?</h3>
+  <p>Start with 52 cards and take out the red jacks, queens, kings and aces. That removes 8 cards and leaves 26 monsters, 9 weapons and 9 healing cards.</p>
+  <h3>Can every game of Scoundrel be won?</h3>
+  <p>Not from a random shuffle. Low Lantern checks each new deck with a solver before dealing it, so there is a way through every deck you get. Finding it is the hard part.</p>
+  <h3>How does scoring work?</h3>
+  <p>If you clear the dungeon, your score is the health you have left. Finish at full health on a healing card and you add its value too. If you die, your score is minus the total value of the monsters still in the dungeon.</p>
+  <h3>Can I play Scoundrel with real cards?</h3>
+  <p>Yes. Remove the jokers, the red face cards and the red aces, shuffle the other 44 cards, and track your 20 health on paper or with a die.</p>
+  <h3>Is Low Lantern the official Scoundrel?</h3>
+  <p>No. It is an independent game with its own name, art and sound that uses the same rules. It is not connected with Zach Gage or Kurt Bieg.</p>
+
+  <p><a href="#game">Back to the cards</a></p>
+</article>
+
+<dialog id="dlg-rules" aria-labelledby="rules-title">
+  <h2 id="rules-title" tabindex="-1" autofocus>Get to the bottom alive</h2>
+  <p>There are 44 cards below you. Each room shows four. Play three of them in any order. The fourth stays, and three more join it.</p>
+  <h3>Monsters, clubs and spades</h3>
+  <p>A monster hits for its number. Fight with your fists and you take all of it. Fight with a weapon and you take only what the weapon doesn't cover.</p>
+  <h3>Weapons, diamonds</h3>
+  <p>Taking a weapon throws away the one you hold. A fresh weapon works on anything. Once it has killed something, it only works on monsters weaker than its last kill.</p>
+  <h3>Remedies, hearts</h3>
+  <p>A remedy restores its number, up to 20 health. Only the first one in each room works.</p>
+  <h3>Slipping past</h3>
+  <p>Before you play a card, you can send the whole room to the bottom of the deck. You can't do it twice in a row.</p>
+  <h3>Score</h3>
+  <p>If you get out, you score your remaining health. Finish at 20 health on a remedy and its number is added. If you die, you lose a point for every point of monster still down there.</p>
+  <p>Every new deck is checked first, so there is a way to beat it.</p>
+  <label class="check"><input type="checkbox" id="opt-equal"> <span>Easier weapons: a used weapon also works on monsters equal to its last kill. Starts with your next run.</span></label>
+  <h3>Keys</h3>
+  <p>1 to 4 play a card, with your weapon if it works. Hold Shift to use fists. F slips past, Z undoes.</p>
+  <p class="credit">Plays by the rules of Scoundrel, the solo card game by Zach Gage and Kurt Bieg. The cards, theme and art here are our own, and this game isn't connected with them.</p>
+  <form method="dialog"><button>Back to the cards</button></form>
+</dialog>
+
+<dialog id="dlg-seen" aria-labelledby="seen-title">
+  <h2 id="seen-title" tabindex="-1" autofocus>What you have met so far</h2>
+  <p>Filled cards have turned up at least once. Outlined ones are still waiting.</p>
+  <div id="seen"></div>
+  <form method="dialog"><button>Back to the cards</button></form>
+</dialog>
+
+<dialog id="dlg-new" aria-labelledby="new-title">
+  <h2 id="new-title">Start a new run?</h2>
+  <p id="new-text"></p>
+  <div class="choices">
+    <button data-start="random">Fresh deck</button>
+    <button data-start="daily">Today's deck</button>
+    <button data-start="same">Same deck again</button>
+  </div>
+  <form method="dialog"><button class="quiet">Keep playing</button></form>
+</dialog>
+
+<dialog id="dlg-end" aria-labelledby="end-title">
+  <div id="end-art"></div>
+  <h2 id="end-title"></h2>
+  <p id="end-text"></p>
+  <dl id="end-stats"></dl>
+  <div class="choices">
+    <button data-start="random">Fresh deck</button>
+    <button data-start="same">Same deck again</button>
+    <button data-start="daily">Today's deck</button>
+  </div>
+</dialog>
+
+<script src="js/rules.js"></script>
+<script src="js/solver.js"></script>
+<script src="js/art.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

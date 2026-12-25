@@ -1,0 +1,157 @@
+:root {
+  color-scheme: dark;
+  --ink: #190a09; --paper: #fbeae2; --red: #c22a1a; --deep: #7d130c; --hot: #ff6243; --butter: #ffcb45;
+  --light: 1; /* 1 = lantern full, 0 = out. Set by game.js. */
+  --w: min(22vw, 236px, calc((100dvh - 304px) * .64));
+  --display: 'Londrina Solid', Impact, 'Arial Narrow', sans-serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { height: 100%; }
+body {
+  margin: 0;
+  color: var(--paper); font: 500 17px/1.45 'Alegreya Sans', 'Segoe UI', sans-serif;
+  background: var(--deep); overflow-x: clip; position: relative; isolation: isolate;
+}
+#game { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; }
+body::before { /* the lantern's pool of light, which closes in as health falls */
+  content: ''; position: fixed; inset: 0; z-index: -1;
+  background: radial-gradient(ellipse at 50% 46%, var(--red) calc(12% + 34% * var(--light)), var(--deep) calc(42% + 50% * var(--light)), var(--ink) calc(80% + 70% * var(--light)));
+}
+h1, h2, h3, p, dl { margin: 0; }
+h1, h2, h3, .num, button { font-family: var(--display); }
+h1 { font-weight: 900; font-size: 34px; line-height: 1; }
+
+button {
+  min-height: 44px; padding: 6px 18px; border: 0; border-radius: 6px; cursor: pointer;
+  background: var(--paper); color: var(--ink); font-size: 20px; line-height: 1.1; touch-action: manipulation;
+}
+button:hover:not(:disabled) { background: var(--butter); }
+button:active:not(:disabled) { transform: translateY(2px); }
+button:disabled { background: transparent; color: var(--paper); box-shadow: inset 0 0 0 2px currentColor; opacity: .62; cursor: default; }
+button.quiet { background: transparent; color: inherit; padding-inline: 10px; }
+button.quiet:hover { background: var(--ink); color: var(--paper); }
+:focus-visible { outline: 3px solid var(--butter); outline-offset: 2px; }
+
+header { display: flex; align-items: center; gap: 4px 20px; padding: 10px 20px; background: var(--ink); }
+#depth { font-size: 17px; }
+nav { margin-left: auto; display: flex; }
+
+main { display: grid; align-content: center; justify-items: center; gap: 14px; padding: 14px 12px; }
+#log { font: 400 24px/1.2 var(--display); text-align: center; min-height: 1.2em; text-wrap: balance; }
+#room { display: grid; grid-template-columns: repeat(4, var(--w)); gap: 16px; }
+#moves { display: flex; gap: 12px; }
+
+.slot { width: var(--w); height: calc(var(--w) * 1.5); border-radius: 10px; }
+.slot.empty { box-shadow: inset 0 0 0 2px var(--deep); }
+.card {
+  --fg: var(--paper); --bg: var(--ink); --ac: var(--hot);
+  position: relative; width: 100%; height: 100%; padding: 8px; border-radius: 10px;
+  display: grid; grid-template-rows: minmax(0, 1fr) auto auto; gap: 4px;
+  background: var(--bg); color: var(--fg); box-shadow: 0 0 0 3px var(--paper), 0 8px 0 3px #0005;
+}
+.card.D { --fg: var(--ink); --bg: var(--paper); --ac: #c22a1a; }
+.card.H { --fg: var(--ink); --bg: var(--butter); --ac: #c22a1a; }
+.card.D, .card.H { box-shadow: 0 0 0 3px var(--ink), 0 8px 0 3px #0005; }
+.card .num { position: absolute; left: 11px; top: 5px; font-weight: 900; font-size: calc(var(--w) * .27); line-height: 1; display: grid; justify-items: center; }
+.card .num span { font: 700 calc(var(--w) * .13)/1 'Segoe UI Symbol', 'Noto Sans Symbols 2', sans-serif; }
+.card .face { min-height: 0; padding: 4% 0 0 20%; }
+.card svg { width: 100%; height: 100%; display: block; }
+.card h3 { font-weight: 400; font-size: clamp(17px, calc(var(--w) * .105), 24px); line-height: 1.05; text-align: center; }
+.k { fill: var(--fg); } .p { fill: var(--bg); } .a { fill: var(--ac); }
+.ks, .ps, .as { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ks { stroke: var(--fg); } .ps { stroke: var(--bg); } .as { stroke: var(--ac); }
+
+.acts { display: flex; gap: 6px; }
+.acts button { flex: 1; padding: 4px; background: var(--fg); color: var(--bg); font-size: clamp(16px, calc(var(--w) * .09), 20px); }
+.acts button b { font-weight: 900; font-size: 1.2em; white-space: nowrap; }
+.acts button:hover { background: var(--butter); color: var(--ink); }
+.card.H .acts button:hover, .card.D .acts button:hover { background: #c22a1a; color: var(--paper); }
+.acts button.second { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 2px currentColor; }
+.acts button.lethal, .acts button.lethal:hover { background: var(--hot); color: var(--ink); box-shadow: none; }
+
+footer { background: var(--ink); display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 12px 20px; align-items: center; }
+#blade { display: flex; align-items: center; gap: 14px; --fg: var(--paper); --bg: var(--ink); --ac: var(--hot); }
+#blade svg { width: 60px; height: 60px; flex: none; }
+#blade strong { font: 900 26px/1.05 var(--display); display: block; }
+#blade .slain { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.pip { font: 400 18px/1 var(--display); padding: 4px 6px; border-radius: 4px; box-shadow: inset 0 0 0 2px currentColor; white-space: nowrap; }
+.pip i { font: 700 13px/1 'Segoe UI Symbol', 'Noto Sans Symbols 2', sans-serif; }
+#health { justify-self: end; text-align: right; width: min(100%, 420px); }
+#health strong { font: 900 48px/1 var(--display); }
+#health span { font: 400 24px/1 var(--display); }
+#flames { display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; margin-top: 6px; }
+#flames i { height: 18px; background: #4a201b; clip-path: polygon(50% 0, 88% 45%, 100% 72%, 72% 100%, 28% 100%, 0 72%, 12% 45%); transition: background .35s; }
+#flames i.lit { background: var(--butter); }
+.low #flames i.lit { background: var(--hot); }
+
+dialog { border: 0; border-radius: 12px; padding: 26px; width: min(600px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); background: var(--paper); color: var(--ink); --fg: var(--ink); --bg: var(--paper); --ac: #c22a1a; overflow: auto; }
+dialog::backdrop { background: #190a09cc; }
+dialog h2 { font-weight: 900; font-size: 40px; line-height: 1.05; margin-bottom: 8px; }
+dialog h2:focus { outline: none; }
+dialog h3 { font-weight: 900; font-size: 22px; margin-top: 14px; }
+dialog button { background: var(--ink); color: var(--paper); }
+dialog button:hover:not(:disabled) { background: #c22a1a; }
+dialog .choices button:first-child { background: #c22a1a; }
+dialog .choices button:first-child:hover { background: var(--ink); }
+dialog form { margin-top: 18px; }
+dialog .check + h3 { margin-top: 18px; }
+.check { display: flex; gap: 12px; align-items: start; margin-top: 14px; padding: 10px 0; cursor: pointer; }
+.check input { width: 24px; height: 24px; flex: none; margin: 0; accent-color: #c22a1a; }
+.credit { margin-top: 16px; font-size: 15px; }
+.choices { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+#seen { display: grid; gap: 12px; margin-top: 14px; }
+#seen div { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+#seen h3 { width: 100%; margin: 0; }
+#seen .pip { min-width: 34px; text-align: center; padding: 6px 4px; }
+#seen .pip.met { background: var(--ink); color: var(--paper); box-shadow: none; }
+#end-art svg { width: 120px; height: 120px; }
+#end-stats { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 16px; }
+#end-stats dd { margin: 0; font: 900 38px/1 var(--display); }
+
+.float { position: absolute; left: 50%; top: 34%; z-index: 3; pointer-events: none; font: 900 calc(var(--w) * .34)/1 var(--display); color: var(--paper); -webkit-text-stroke: 8px var(--ink); paint-order: stroke fill; transform: translateX(-50%); }
+@media (prefers-reduced-motion: no-preference) {
+  .deal { animation: deal .34s cubic-bezier(.2, .8, .3, 1) backwards; animation-delay: calc(var(--n) * 70ms); }
+  .gone .card { animation: gone .32s ease-in forwards; }
+  .float { animation: rise .32s ease-out forwards; }
+  .hurt { animation: hurt .28s; }
+  dialog[open] { animation: open .2s ease-out; }
+}
+@keyframes deal { from { transform: translateY(-46px) rotate(-5deg); opacity: 0; } }
+@keyframes gone { 30% { transform: scale(1.04); } to { transform: translateY(60px) rotate(6deg) scale(.86); opacity: 0; } }
+@keyframes rise { from { transform: translate(-50%, 24px) scale(.6); } }
+@keyframes hurt { 20% { transform: translateX(-9px); } 50% { transform: translateX(7px); } 80% { transform: translateX(-4px); } }
+@keyframes open { from { transform: translateY(14px); opacity: 0; } }
+
+#guide { background: var(--paper); color: var(--ink); padding: 48px max(20px, calc(50vw - 360px)) 64px; font-size: 18px; }
+#guide h2 { font-weight: 900; font-size: 36px; line-height: 1.05; margin: 40px 0 10px; }
+#guide h2:first-child { margin-top: 0; }
+#guide h3 { font-weight: 900; font-size: 23px; line-height: 1.15; margin: 20px 0 2px; }
+#guide ol, #guide ul { margin: 0; padding-left: 24px; }
+#guide li { margin-bottom: 8px; }
+#guide table { width: 100%; border-collapse: collapse; }
+#guide th, #guide td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 2px solid var(--ink); vertical-align: top; }
+#guide a { display: inline-block; margin-top: 24px; padding: 10px 0; color: #a81f12; font-weight: 800; }
+
+@media (max-width: 700px), (orientation: portrait) and (max-width: 900px) {
+  :root { --w: min(43vw, 250px, calc((100dvh - 330px) / 3.1)); }
+  #room { grid-template-columns: repeat(2, var(--w)); gap: 14px; }
+}
+@media (max-width: 700px) {
+  header { flex-wrap: wrap; padding: 8px 12px 2px; gap: 0 12px; }
+  h1 { font-size: 28px; }
+  #depth { margin-left: auto; font-size: 16px; }
+  nav { width: 100%; margin: 0 -10px; justify-content: space-between; width: calc(100% + 20px); }
+  nav button.quiet { font-size: 18px; }
+  main { padding: 8px; gap: 10px; }
+  #log { font-size: 20px; }
+  .acts button { line-height: 1; }
+  .acts button:has(+ button) b, .acts button + button b { display: block; }
+  footer { grid-template-columns: 1.25fr 1fr; gap: 10px; padding: 8px 12px; }
+  #blade { gap: 8px; line-height: 1.2; font-size: 15px; }
+  #blade svg { width: 38px; height: 38px; }
+  #blade strong { font-size: 20px; }
+  .pip { font-size: 15px; padding: 2px 4px; }
+  #health strong { font-size: 38px; } #health span { font-size: 19px; }
+  #flames { grid-template-columns: repeat(10, 1fr); } #flames i { height: 12px; }
+  dialog { padding: 20px; } dialog h2 { font-size: 34px; }
+}
