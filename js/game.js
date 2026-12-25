@@ -163,6 +163,11 @@
     stats.newBest = stats.best === null || score > stats.best;
     if (stats.newBest) stats.best = score;
     save('lantern-stats', stats);
+    if (game.daily) {
+      const day = game.seed.split('-').slice(1, 4).join('-'), last = load('lantern-daily', null);
+      // Keep the win if today's deck has already been beaten.
+      if (last?.day !== day || !last.won) save('lantern-daily', { day, won: game.won, score });
+    }
   }
 
   function showEnd() {
@@ -189,7 +194,13 @@
     $('dlg-seen').showModal();
   }
 
-  const persist = () => { save('lantern-run', { game, undo, message }); };
+  const met = new Set(load('lantern-met', []));
+  const persist = () => {
+    save('lantern-run', { game, undo, message });
+    const before = met.size;
+    game.seen.forEach(id => met.add(id));
+    if (met.size > before) save('lantern-met', [...met]);
+  };
 
   // ---------- Sound, made on the fly ----------
   let audio;
@@ -264,10 +275,12 @@
   const saved = load('lantern-run', null);
   const running = saved?.game?.room && !saved.game.over;
   const wantsDaily = location.hash === '#daily' && !(running && saved.game.seed.startsWith(`day-${today()}-`));
+  const wantsNew = location.hash === '#new';
+  if (location.hash) history.replaceState(null, '', location.pathname);
   if (running) {
     ({ game, undo, message } = saved);
     render();
     // Don't throw away a run in progress without asking.
-    if (wantsDaily) game.seen.length > 4 ? $('btn-new').click() : start('daily');
+    if (wantsDaily || wantsNew) game.seen.length > 4 ? $('btn-new').click() : start(wantsDaily ? 'daily' : 'random');
   } else start(wantsDaily ? 'daily' : 'random');
 }

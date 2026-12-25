@@ -29,7 +29,7 @@ npm test
 
 | File | What it does |
 |---|---|
-| `index.html`, `js/home.js` | Homepage and guide |
+| `index.html`, `js/home.js` | Lobby, card collection and guide |
 | `play/index.html` | The game page |
 | `js/rules.js` | Game rules as plain functions over JSON state, with no DOM |
 | `js/solver.js` | Beam search that looks for a winning line through a deck |

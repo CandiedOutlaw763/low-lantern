@@ -26,27 +26,30 @@
 <link rel="stylesheet" href="css/home.css">
 </head>
 <body class="home">
-<div class="hero">
+<div class="lobby" id="lobby">
   <div id="cellar" aria-hidden="true"><div class="dark"></div><div class="lit"></div></div>
-  <div class="pitch">
-    <h1>Low Lantern</h1>
-    <p>A solo dungeon card game. You have 20 health, a lantern that burns down as you lose it, and 44 cards between you and the way out.</p>
-    <div class="go">
-      <a class="btn" id="play" href="play/">Play now</a>
-      <a class="btn ghost" href="play/#daily">Today's deck</a>
-    </div>
-    <p class="small">Free in your browser. No sign-up, no ads.</p>
-  </div>
-</div>
 
-<section class="rules">
-  <h2>Four cards to a room. You play three.</h2>
-  <div class="trio" id="trio">
-    <div data-card="S10"><h3>Fight</h3><p>Black cards are monsters. They hit for their number, less whatever your weapon covers.</p></div>
-    <div data-card="D5"><h3>Arm yourself</h3><p>Diamonds are weapons. Each kill wears one down, so it only works on something weaker next time.</p></div>
-    <div data-card="H8"><h3>Recover</h3><p>Hearts give health back, but only one works in each room. Save the other if you can.</p></div>
-  </div>
-</section>
+  <header>
+    <dl id="record"></dl>
+    <nav>
+      <button class="quiet" id="btn-sound">Sound on</button>
+      <button class="quiet" id="btn-settings">Settings</button>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Low Lantern</h1>
+    <nav id="menu" aria-label="Main menu">
+      <a id="m-continue" href="play/" hidden>Continue <span></span></a>
+      <a id="m-new" href="play/#new">New run <span>A fresh deck of 44 cards</span></a>
+      <a id="m-daily" href="play/#daily">Today's deck <span></span></a>
+      <button id="m-cards">Collection <span></span></button>
+      <a id="m-guide" href="#guide">How to play <span>Rules and strategy</span></a>
+    </nav>
+  </main>
+
+  <p class="links"><a href="https://candiedoutlaw763.itch.io/low-lantern">itch.io</a> <a href="https://github.com/CandiedOutlaw763/low-lantern">GitHub</a></p>
+</div>
 
 <article id="guide">
   <h2>Play the Scoundrel card game online</h2>
@@ -96,14 +99,24 @@
   <h3>Is Low Lantern the official Scoundrel?</h3>
   <p>No. It is an independent game with its own name, art and sound that uses the same rules. It is not connected with Zach Gage or Kurt Bieg.</p>
 
+  <p><a href="#lobby">Back to the lobby</a></p>
 </article>
 
-<div class="last">
-  <h2>The cellar is waiting.</h2>
-  <a class="btn" href="play/">Play now</a>
-  <p><a href="https://candiedoutlaw763.itch.io/low-lantern">Low Lantern on itch.io</a> <a href="https://github.com/CandiedOutlaw763/low-lantern">Source on GitHub</a></p>
-</div>
+<dialog id="dlg-cards" aria-labelledby="cards-title">
+  <h2 id="cards-title" tabindex="-1" autofocus>Collection</h2>
+  <p id="cards-text"></p>
+  <div id="cards"></div>
+  <form method="dialog"><button>Back to the lobby</button></form>
+</dialog>
 
+<dialog id="dlg-settings" aria-labelledby="settings-title">
+  <h2 id="settings-title" tabindex="-1" autofocus>Settings</h2>
+  <label class="check"><input type="checkbox" id="opt-sound"> <span>Sound effects</span></label>
+  <label class="check"><input type="checkbox" id="opt-equal"> <span>Easier weapons: a used weapon also works on monsters equal to its last kill. Starts with your next run.</span></label>
+  <form method="dialog"><button>Done</button></form>
+</dialog>
+
+<script src="js/rules.js"></script>
 <script src="js/art.js"></script>
 <script src="js/home.js"></script>
 </body>
